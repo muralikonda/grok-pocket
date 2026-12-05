@@ -25,22 +25,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup ESP-IDF
-        uses: espressif/esp-idf-ci-action@v1
-        with:
-          esp_idf_version: v${{ env.IDF_VERSION }}
-          target: esp32s3
-
       - name: Configure board
         run: |
           echo "${{ matrix.board.config }}" >> sdkconfig.defaults
 
-      - name: Build
-        run: |
-          . $IDF_PATH/export.sh
-          idf.py set-target esp32s3
-          idf.py build
-        shell: bash
+      - name: Setup and Build
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v${{ env.IDF_VERSION }}
+          target: esp32s3
+          command: |
+            rm -f dependencies.lock
+            idf.py set-target esp32s3
+            idf.py build
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
