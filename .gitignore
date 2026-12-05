@@ -23,4 +23,3 @@ venv/
 
 # ESP-IDF managed components
 managed_components/
-dependencies.lock
