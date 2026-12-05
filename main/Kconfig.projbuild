@@ -1,0 +1,109 @@
+# Grok Pocket Configuration
+# SPDX-License-Identifier: MIT
+
+menu "Grok Pocket Configuration"
+
+    choice GROK_POCKET_BOARD
+        prompt "Target Board"
+        default GROK_POCKET_BOARD_AMOLED_175C
+        help
+            Select the target Waveshare board.
+
+        config GROK_POCKET_BOARD_AMOLED_175C
+            bool "ESP32-S3-Touch-AMOLED-1.75C"
+            help
+                466x466 round AMOLED with CO5300, ES8311+ES7210 audio, AXP2101 PMU.
+                Primary supported board.
+
+        config GROK_POCKET_BOARD_LCD_146
+            bool "ESP32-S3-Touch-LCD-1.46"
+            help
+                412x412 round TFT with SPD2010, PCM5101 DAC, TCA9554 GPIO expander.
+                Secondary board (experimental).
+    endchoice
+
+    menu "Wi-Fi Configuration"
+        config GROK_POCKET_WIFI_SSID
+            string "WiFi SSID"
+            default ""
+            help
+                WiFi network name. Leave empty to use provisioning.
+
+        config GROK_POCKET_WIFI_PASSWORD
+            string "WiFi Password"
+            default ""
+            help
+                WiFi password. Leave empty for open networks or provisioning.
+
+        config GROK_POCKET_WIFI_MAX_RETRY
+            int "Maximum retry count"
+            default 5
+            help
+                Maximum number of WiFi connection retries before entering provisioning mode.
+    endmenu
+
+    menu "Bridge Endpoint"
+        config GROK_POCKET_BRIDGE_URL
+            string "Bridge endpoint URL"
+            default "https://your-bridge.example.com/voice"
+            help
+                HTTPS endpoint for the grokbot-webhook-bridge.
+                POST audio recordings here, receive reply text/audio.
+
+        config GROK_POCKET_BRIDGE_TIMEOUT_MS
+            int "Bridge request timeout (ms)"
+            default 30000
+            help
+                Timeout for HTTP requests to the bridge in milliseconds.
+
+        config GROK_POCKET_DEVICE_ID
+            string "Device ID"
+            default ""
+            help
+                Optional device identifier sent with requests.
+                Leave empty to use MAC address.
+    endmenu
+
+    menu "Audio Configuration"
+        config GROK_POCKET_AUDIO_SAMPLE_RATE
+            int "Recording sample rate (Hz)"
+            default 16000
+            help
+                Audio sample rate for voice recording. 16000 Hz recommended
+                for speech recognition.
+
+        config GROK_POCKET_AUDIO_MAX_DURATION_SEC
+            int "Maximum recording duration (seconds)"
+            default 30
+            help
+                Maximum voice recording duration before auto-stop.
+
+        config GROK_POCKET_AUDIO_SILENCE_THRESHOLD
+            int "Silence detection threshold"
+            default 200
+            help
+                Amplitude threshold for silence detection (0-32767).
+
+        config GROK_POCKET_AUDIO_SILENCE_DURATION_MS
+            int "Silence duration to stop (ms)"
+            default 1500
+            help
+                Stop recording after this much continuous silence.
+    endmenu
+
+    menu "Power Management"
+        config GROK_POCKET_IDLE_TIMEOUT_SEC
+            int "Idle timeout before deep sleep (seconds)"
+            default 60
+            help
+                Enter deep sleep after this many seconds of inactivity.
+                Set to 0 to disable deep sleep.
+
+        config GROK_POCKET_LOW_BATTERY_THRESHOLD
+            int "Low battery warning threshold (%)"
+            default 15
+            help
+                Show low battery warning below this percentage.
+    endmenu
+
+endmenu
