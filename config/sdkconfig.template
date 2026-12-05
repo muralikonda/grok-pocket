@@ -1,0 +1,43 @@
+# Grok Pocket - Configuration Template
+# SPDX-License-Identifier: MIT
+#
+# Copy this file to your project root as 'sdkconfig.local' and customize.
+# These settings override sdkconfig.defaults.
+#
+# IMPORTANT: Do not commit credentials to version control!
+
+#
+# Board Selection (uncomment ONE)
+#
+CONFIG_GROK_POCKET_BOARD_AMOLED_175C=y
+# CONFIG_GROK_POCKET_BOARD_LCD_146=y
+
+#
+# Wi-Fi Configuration
+# Set your WiFi credentials here, or leave empty to use provisioning/NVS
+#
+CONFIG_GROK_POCKET_WIFI_SSID="your-wifi-ssid"
+CONFIG_GROK_POCKET_WIFI_PASSWORD="your-wifi-password"
+CONFIG_GROK_POCKET_WIFI_MAX_RETRY=5
+
+#
+# Bridge Endpoint
+# Point this to your deployed grokbot-webhook-bridge instance
+#
+CONFIG_GROK_POCKET_BRIDGE_URL="https://your-bridge.example.com/voice"
+CONFIG_GROK_POCKET_BRIDGE_TIMEOUT_MS=30000
+CONFIG_GROK_POCKET_DEVICE_ID=""
+
+#
+# Audio Settings
+#
+CONFIG_GROK_POCKET_AUDIO_SAMPLE_RATE=16000
+CONFIG_GROK_POCKET_AUDIO_MAX_DURATION_SEC=30
+CONFIG_GROK_POCKET_AUDIO_SILENCE_THRESHOLD=200
+CONFIG_GROK_POCKET_AUDIO_SILENCE_DURATION_MS=1500
+
+#
+# Power Management
+#
+CONFIG_GROK_POCKET_IDLE_TIMEOUT_SEC=60
+CONFIG_GROK_POCKET_LOW_BATTERY_THRESHOLD=15
