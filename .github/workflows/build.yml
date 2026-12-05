@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 env:
-  IDF_VERSION: "5.2.2"
+  IDF_VERSION: "5.3.2"
 
 jobs:
   build:
